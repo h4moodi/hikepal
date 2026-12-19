@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Tailwind's own palette is switched off, so only HikePal
+   colours exist. Values come from section 6 of the specification.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-*: initial;
+
+  --color-page: #f6f8f5;
+  --color-surface: #ffffff;
+  --color-tint: #e8f0e3;
+
+  --color-ink: #1a2b22;
+  --color-ink-soft: #59655d;
+
+  --color-green: #2e7d32;
+  --color-green-hover: #2a712d;
+  --color-green-press: #276929;
+  --color-green-ink: #256428;
+
+  --color-orange: #f4a03e;
+  --color-orange-hover: #de9238;
+  --color-orange-press: #cd8633;
+
+  --color-star: #b45f06;
+  --color-error: #b3261e;
+  --color-outline: #7f8c84;
+  --color-rule: #e1e6dd;
+
+  --color-white-hover: #f2f2f2;
+  --color-white-press: #dcdcdc;
+
+  --color-map-land: #e3ecdc;
+  --color-map-hill: #d3dfc8;
+  --color-map-contour: #c3d0b8;
+  --color-map-lake: #bcdada;
+  --color-map-road: #ffffff;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Type scale. Nothing is smaller than 14px. */
+  --text-display: 3.5rem; /* 56 */
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: 2rem; /* 32 */
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-popup: 1.75rem; /* 28 */
+  --text-popup--line-height: 1.15;
+  --text-popup--letter-spacing: -0.02em;
+  --text-section: 1.125rem; /* 18 */
+  --text-section--line-height: 1.3;
+  --text-section--letter-spacing: -0.01em;
+  --text-body: 1rem; /* 16 */
+  --text-body--line-height: 1.5;
+  --text-label: 0.875rem; /* 14 */
+  --text-label--line-height: 1.5;
+
+  --radius-control: 14px;
+  --radius-card: 20px;
+  --radius-popup: 28px;
+
+  --shadow-card: 0 2px 10px rgb(26 43 34 / 0.06), 0 1px 2px rgb(26 43 34 / 0.04);
+  --shadow-float: 0 4px 16px rgb(26 43 34 / 0.14);
+  --shadow-sheet: 0 -6px 24px rgb(26 43 34 / 0.1);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --default-transition-duration: 150ms;
+}
+
+/* --------------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    --side: 24px; /* side margin */
+    --tabbar: 64px;
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* One visible focus ring everywhere. */
+  :focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .on-photo:focus-visible {
+    outline-color: #ffffff;
+    box-shadow: 0 0 0 6px rgb(26 43 34 / 0.55);
+  }
+
+  dialog::backdrop {
+    background: rgb(10 18 14 / 0.55);
+  }
+
+  dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100dvh;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* The field keeps its search role, but only one clear button. */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .px-side {
+    padding-left: var(--side);
+    padding-right: var(--side);
+  }
+
+  /* The message sits above the tab bar when there is one, low when there is not. */
+  .toast-dock {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  }
+  body:has(nav[data-tabbar]) .toast-dock {
+    bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  /* Space kept clear under a fixed bottom bar so the last item is reachable. */
+  .pb-tabbar {
+    padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+}
+
+/* The slider: one rule set, two engines. */
+input[type='range'].distance::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+input[type='range'].distance::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+input[type='range'].distance::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 4px solid var(--color-green);
+  box-shadow: 0 1px 4px rgb(26 43 34 / 0.25);
+  cursor: pointer;
+}
+input[type='range'].distance::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 4px solid var(--color-green);
+  box-shadow: 0 1px 4px rgb(26 43 34 / 0.25);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

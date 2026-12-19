@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HikePal">
+  <rect width="64" height="64" rx="16" fill="#2E7D32" />
+  <path
+    d="M12 44 L24 24 L31 35 M28 44 L40 22 L52 44 Z"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <path d="M12 44 H52" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+</svg>
