@@ -27,6 +27,13 @@ jobs:
           node-version: 20
           cache: npm
 
+      # Turns Pages on for this repository the first time, and reports the
+      # folder the site will be served from.
+      - uses: actions/configure-pages@v5
+        id: pages
+        with:
+          enablement: true
+
       - run: npm ci
 
       # Every colour pair must still reach WCAG AA, or nothing is deployed.
@@ -35,7 +42,7 @@ jobs:
       # A project site is served from /<repo>/, so the app is built for it.
       - run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
